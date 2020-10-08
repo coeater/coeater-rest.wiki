@@ -99,7 +99,3 @@
 | _owner일 때_                      | DELETE | x                   | x                        |
 | _초대 받은 상태일 때_             | DELETE | x                   | `invitation object`      |
 
-
-
-
-
