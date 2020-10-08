@@ -1,3 +1,10 @@
+### 중요사항
+- 모든 request는 http request로 이루어집니다.
+- jwt는 request header의 `AUTHORIZATION`항목에 `jwt YOUR-TOKEN-HERE`의 넣어줍니다.
+- 예를들자면, `jwt eyJ0eXAiOiJKV1QiLJIUzI1NiJ9.eyJpc3MiOijb20vand0XwidXNlcklbG9wZXJ0In0.WE5fMufM0NDCto1pQwDIqo2w`와 같이 됩니다.
+- `jwt`뒤에 띄어쓰기 하나있습니다.
+
+
 ### URLs
 
 ##### User : /api/users/...
