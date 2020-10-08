@@ -45,9 +45,9 @@
   - count: number
   - friends: list of {target_nickname: string, target_id: number, owner_id: number, created: datetime}
 - history object
-  - same as friend object
+  - friend object와 동일
 - history list object
-  - same as friend list object
+  - friend list object와 동일
 - invitation object
   - id : number
   - code: string
