@@ -11,7 +11,7 @@
 
 | URL               |          GET          |   POST    |      PUT       |  DELETE  |
 | :---------------- | :-------------------: | :-------: | :------------: | :------: |
-| register/         |           x           | 회원가입  |       x        | 회원탈퇴 |
+| register/         |          jwt받기     | 회원가입  |       x        | 회원탈퇴 |
 | {int:pk}/         |  특정 User 정보 받기  |     x     | User 정보 수정 |    x     |
 | {int:pk}/friend/  | 특정 User의 친구 목록 |     x     |       x        |    x     |
 | {int:pk}/history/ | 특정 User의 매칭 기록 |     x     |       x        |    x     |
@@ -43,30 +43,26 @@
   - nickname: string
   - created: datetime
 - friend object
-  - owner_id: number
-  - target_id: number
-  - created: datetime
+  - user object와 동일
 - friend list object
-  - owner_id: number
-  - owner_nickname: string
+  - id: number
+  - owner: user object
   - count: number
-  - friends: list of {target_nickname: string, target_id: number, owner_id: number, created: datetime}
+  - friends: list of user object
 - history object
   - friend object와 동일
 - history list object
   - friend list object와 동일
 - invitation object
   - id : number
-  - code: string
-  - owner: number
-  - owner_id: number
-  - owner_nickname: string
-  - target: number, nullable
-  - target_id: number, nullable
-  - target_nickname: string, nullable
+  - room_code: string
+  - owner: user object
+  - target: user object, nullable
   - accepted: boolean, nullable
   - checked: boolean
   - created: datetime
+  - inviter(dummy) : number
+  - invitee(dummy) : number
 
 
 
@@ -76,6 +72,7 @@
 
 | URL               | Method | Request                          | Response              |
 | ----------------- | ------ | -------------------------------- | --------------------- |
+| register/?uid=string     | GET    | uid=string                       | `user manage object`  |
 | register/         | POST   | uid: string<br/>nickname: string | `user manage object`  |
 |                   | DELETE | x                                | x                     |
 | {int:pk}/         | GET    | x                                | `user object`         |
@@ -83,11 +80,11 @@
 | {int:pk}/friend/  | GET    | x                                | `friend list object`  |
 | {int:pk}/history/ | GET    | x                                | `history list object` |
 | friend/           | GET    | x                                | `friend list object`  |
-|                   | POST   | target_id: number                | `friend object`       |
-|                   | PUT    | target_id: number                | x                     |
+|                   | POST   | id: number                | `friend object`       |
+|                   | PUT    | id: number                | x                     |
 | history/          | GET    | x                                | `history list object` |
-|                   | POST   | target_id: number                | `history object`      |
-|                   | PUT    | target_id: number                | x                     |
+|                   | POST   | id: number                | `history object`      |
+|                   | PUT    | id: number                | x                     |
 
 
 
@@ -97,7 +94,7 @@
 | :-------------------------------- | ------ | ------------------- | ------------------------ |
 | invited/                          | GET    | x                   | `invitation object list` |
 | invitation/                       | GET    | x                   | `invitation object list` |
-| _생성_                            | POST   | (target_id: number) | `invitation object`      |
+| _생성_                            | POST   | (id: number) | `invitation object`      |
 | _참가_                            | POST   | code: string        | `invitation object`      |
 | invitation/{int:pk}/              | GET    | x                   | `invitation object`      |
 | _초대 받은 상태일 때_             | PUT    | x                   | `invitation object`      |
