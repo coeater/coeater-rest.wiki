@@ -95,17 +95,17 @@ Invitation table은 유저간의 초대시스템에 쓰이는 table입니다.
 
   ​	-> 식별자의 역할입니다. 코드 상에는 없지만, 자동으로 추가되는 필드입니다.
 
-- `code : Char[10]`
+- `room_code : Char[10]`
 
-  ​	-> 고유 초대 코드입니다. uuid4로 구현되어있습니다.
+  ​	-> 고유 초대 코드입니다. uuid4[:5]로 구현되어있습니다.
 
-- `owner : User`
+- `inviter: User`
 
   ​	-> 초대를 시작한 유저입니다.
 
-- `target: User`
+- `invitee: User`
 
-  ​	-> 초대의 대상이 된 유저입니다. `Null`이 될 수 있으며, 이 경우 `code`를 이용한 초대를 했다고 판단합니다.
+  ​	-> 초대의 대상이 된 유저입니다. `Null`이 될 수 있으며, 이 경우 `room_code`를 이용한 초대를 했다고 판단합니다.
 
 - `accepted: NullableBoolean`
 
