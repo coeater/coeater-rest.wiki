@@ -95,7 +95,7 @@
 | invited/                          | GET    | x                   | `invitation object list` |
 | invitation/                       | GET    | x                   | `invitation object list` |
 | _생성_                            | POST   | (id: number) | `invitation object`      |
-| _참가_                            | POST   | code: string        | `invitation object`      |
+| _참가_                            | POST   | room_code: string        | `invitation object`      |
 | invitation/{int:pk}/              | GET    | x                   | `invitation object`      |
 | _초대 받은 상태일 때_             | PUT    | x                   | `invitation object`      |
 | _owner인데 target이 승락 했을 때_ | PUT    | x                   | `invitation object`      |
