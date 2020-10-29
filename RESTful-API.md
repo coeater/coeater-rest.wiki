@@ -16,6 +16,7 @@
 | {int:pk}/friend/  | 특정 User의 친구 목록 |     x     |       x        |    x     |
 | {int:pk}/history/ | 특정 User의 매칭 기록 |     x     |       x        |    x     |
 | friend/           |  사용자의 친구 목록   | 친구 추가 |   친구 삭제    |    x     |
+| friend/wait/           |  친구 요청 목록   | x |   x    |    x     |
 | history/          |  사용자의 매칭 기록   | 기록 추가 |   기록 삭제    |    x     |
 
 
@@ -82,6 +83,7 @@
 | friend/           | GET    | x                                | `friend list object`  |
 |                   | POST   | id: number                | `friend object`       |
 |                   | PUT    | id: number                | x                     |
+| friend/wait/           | GET    | x                                | `friend list object`  |
 | history/          | GET    | x                                | `history list object` |
 |                   | POST   | id: number                | `history object`      |
 |                   | PUT    | id: number                | x                     |
