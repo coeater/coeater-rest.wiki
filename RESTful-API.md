@@ -81,7 +81,7 @@
 | {int:pk}/friend/  | GET    | x                                | `friend list object`  |
 | {int:pk}/history/ | GET    | x                                | `history list object` |
 | friend/           | GET    | x                                | `friend list object`  |
-|                   | POST   | id: number                | `friend object`       |
+|                   | POST   | id: number<br/>or<br/>code: string                | `friend object`       |
 |                   | PUT    | id: number                | x                     |
 | friend/wait/           | GET    | x                                | `friend list object`  |
 | history/          | GET    | x                                | `history list object` |
