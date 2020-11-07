@@ -11,7 +11,7 @@
 
 | URL               |          GET          |   POST    |      PUT       |  DELETE  |
 | :---------------- | :-------------------: | :-------: | :------------: | :------: |
-| register/         |          jwt받기     | 회원가입  |       x        | 회원탈퇴 |
+| register/         |          uid로 유저 정보 받기     | 회원가입  |       x        | 회원탈퇴 |
 | {int:pk}/         |  특정 User 정보 받기  |     x     | User 정보 수정 |    x     |
 | {int:pk}/friend/  | 특정 User의 친구 목록 |     x     |       x        |    x     |
 | {int:pk}/history/ | 특정 User의 매칭 기록 |     x     |       x        |    x     |
@@ -38,22 +38,28 @@
   - jwt: string
   - code: string
   - nickname: string
+  - profile : string // "/media/profile/filename.jpg" 형태
 - user object
   - id: number
   - code: string
   - nickname: string
   - created: datetime
+  - profile : string // "/media/profile/filename.jpg" 형태
 - friend object
   - user object와 동일
 - friend list object
   - id: number
   - owner: user object
   - count: number
-  - friends: list of user object
+  - friends: list of user object // 받은 친구요청 목록
+  - requests : list of user object // 보낸 친구요청 목록
 - history object
   - friend object와 동일
 - history list object
-  - friend list object와 동일
+  - id: number
+  - owner: user object
+  - count: number
+  - friends: list of user object // 함께한 친구 목록
 - invitation object
   - id : number
   - room_code: string
@@ -74,10 +80,10 @@
 | URL               | Method | Request                          | Response              |
 | ----------------- | ------ | -------------------------------- | --------------------- |
 | register/?uid=string     | GET    | uid=string                       | `user manage object`  |
-| register/         | POST   | uid: string<br/>nickname: string | `user manage object`  |
+| register/         | POST   | uid: string<br/>nickname: string<br/>profile?: image file | `user manage object`  |
 |                   | DELETE | x                                | x                     |
 | {int:pk}/         | GET    | x                                | `user object`         |
-|                   | PUT    | nickname: string                 | `user object`         |
+|                   | PUT    | nickname?: string<br/>profile?: image file                 | `user object`         |
 | {int:pk}/friend/  | GET    | x                                | `friend list object`  |
 | {int:pk}/history/ | GET    | x                                | `history list object` |
 | friend/           | GET    | x                                | `friend list object`  |
