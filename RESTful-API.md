@@ -59,7 +59,7 @@
   - id: number
   - owner: user object
   - count: number
-  - friends: list of user object // 함께한 친구 목록
+  - histories: list of user object + created
 - invitation object
   - id : number
   - room_code: string
